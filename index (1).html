@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Micheal Nelson J — Full-Stack Developer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  --bg:#11161A;
+  --bg-alt:#161C21;
+  --panel:#1B2228;
+  --panel-2:#20282F;
+  --line: rgba(232,230,222,0.10);
+  --line-strong: rgba(232,230,222,0.20);
+  --text:#E8E6DE;
+  --text-dim:#8B958E;
+  --text-dimmer:#5C6662;
+  --copper:#E0975A;
+  --sage:#7FAE95;
+  --sage-bright:#9DCBB0;
+  --mono:'JetBrains Mono', monospace;
+  --display:'Space Grotesk', sans-serif;
+  --body:'Inter', sans-serif;
+  --sidebar-w:250px;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--copper); color:#11161A;}
+a{color:inherit; text-decoration:none;}
+
+/* ---------------- SIDEBAR ---------------- */
+.sidebar{
+  position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+  background:var(--bg-alt); border-right:1px solid var(--line);
+  display:flex; flex-direction:column; padding:28px 0; z-index:100;
+}
+.sb-brand{
+  padding:0 24px 26px; border-bottom:1px solid var(--line); margin-bottom:14px;
+}
+.sb-brand .name{font-family:var(--display); font-weight:700; font-size:16px; letter-spacing:-0.01em;}
+.sb-brand .role{font-family:var(--mono); font-size:11px; color:var(--sage); margin-top:5px;}
+.sb-status{
+  display:flex; align-items:center; gap:7px; margin-top:12px;
+  font-family:var(--mono); font-size:10.5px; color:var(--text-dim);
+}
+.sb-dot{width:6px; height:6px; border-radius:50%; background:var(--sage-bright); box-shadow:0 0 0 3px rgba(157,203,176,0.16);}
+
+.sb-section-label{
+  font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:0.1em;
+  color:var(--text-dimmer); padding:14px 24px 8px;
+}
+.sb-nav{list-style:none; display:flex; flex-direction:column;}
+.sb-nav li a{
+  display:flex; align-items:center; gap:10px; padding:8px 24px;
+  font-family:var(--mono); font-size:12.5px; color:var(--text-dim);
+  border-left:2px solid transparent; transition:all .15s;
+}
+.sb-nav li a:hover, .sb-nav li a.active{
+  color:var(--text); background:var(--panel); border-left-color:var(--copper);
+}
+.sb-nav li a .ic{opacity:0.6; font-size:11px;}
+
+.sb-footer{margin-top:auto; padding:20px 24px 0; border-top:1px solid var(--line);}
+.sb-links{display:flex; flex-direction:column; gap:10px; margin-top:14px;}
+.sb-links a{
+  font-family:var(--mono); font-size:11.5px; color:var(--text-dim); display:flex; gap:8px; align-items:center;
+}
+.sb-links a:hover{color:var(--copper);}
+.sb-resume-btn{
+  margin-top:16px; display:flex; align-items:center; justify-content:center; gap:8px;
+  background:var(--copper); color:#11161A; font-family:var(--mono); font-weight:600;
+  font-size:12px; padding:11px 14px; border-radius:5px; transition:transform .15s, box-shadow .15s;
+}
+.sb-resume-btn:hover{transform:translateY(-1px); box-shadow:0 4px 0 rgba(224,151,90,0.3);}
+
+@media (max-width: 900px){
+  .sidebar{position:relative; width:100%; height:auto; flex-direction:row; flex-wrap:wrap; align-items:center; padding:16px 20px;}
+  .sb-brand{border-bottom:none; padding:0; margin:0; margin-right:auto;}
+  .sb-section-label, .sb-nav{display:none;}
+  .sb-footer{margin:0; border-top:none; padding:0; display:flex; align-items:center; gap:14px;}
+  .sb-links{flex-direction:row; margin-top:0;}
+  .sb-resume-btn{margin-top:0;}
+  main{margin-left:0 !important;}
+}
+
+/* ---------------- MAIN ---------------- */
+main{margin-left:var(--sidebar-w); max-width:920px; padding:0 56px;}
+@media (max-width:900px){ main{padding:0 24px;} }
+
+.wrap-section{padding:90px 0; border-bottom:1px solid var(--line);}
+.wrap-section:last-of-type{border-bottom:none;}
+
+/* ---------------- HERO / TERMINAL ---------------- */
+.hero{padding:90px 0 70px;}
+.term{
+  background:var(--panel); border:1px solid var(--line-strong); border-radius:8px;
+  overflow:hidden; margin-bottom:44px; box-shadow:0 20px 50px -20px rgba(0,0,0,0.5);
+}
+.term-bar{
+  display:flex; align-items:center; gap:8px; padding:11px 16px; background:var(--panel-2);
+  border-bottom:1px solid var(--line);
+}
+.term-dot{width:10px; height:10px; border-radius:50%;}
+.term-bar .t1{background:#E0975A;} .term-bar .t2{background:#7FAE95;} .term-bar .t3{background:#5C6662;}
+.term-title{font-family:var(--mono); font-size:11px; color:var(--text-dim); margin-left:8px;}
+.term-body{padding:22px 24px; font-family:var(--mono); font-size:14px; min-height:150px;}
+.term-line{color:var(--text-dim); margin-bottom:6px;}
+.term-line .prompt{color:var(--sage-bright);}
+.term-out{color:var(--text); white-space:pre-wrap; line-height:1.8;}
+.cursor{display:inline-block; width:8px; height:16px; background:var(--copper); vertical-align:middle; animation:blink 1s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
+
+h1.title{
+  font-family:var(--display); font-weight:700; font-size:clamp(34px,5vw,54px);
+  line-height:1.08; letter-spacing:-0.01em; max-width:780px;
+}
+h1.title .accent{color:var(--copper);}
+.hero-sub{max-width:600px; margin-top:20px; font-size:16.5px; color:var(--text-dim);}
+.hero-meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:30px;}
+.chip{
+  font-family:var(--mono); font-size:12px; border:1px solid var(--line-strong);
+  padding:7px 13px; border-radius:100px; color:var(--text-dim);
+}
+
+/* ---------------- SECTION HEADS ---------------- */
+.sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:44px;}
+.sec-file{font-family:var(--mono); font-size:12.5px; color:var(--text-dimmer);}
+.sec-title{font-family:var(--display); font-size:clamp(24px,3vw,32px); font-weight:700;}
+.sec-rule{flex:1; height:1px; background:var(--line);}
+
+/* ---------------- PROJECTS ---------------- */
+.project{border:1px solid var(--line); border-radius:8px; margin-bottom:20px; overflow:hidden; transition:border-color .2s;}
+.project:hover{border-color:var(--line-strong);}
+.project-top{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; padding:24px 28px; background:var(--panel);}
+.project-name{font-family:var(--display); font-size:21px; font-weight:700;}
+.project-tagline{font-family:var(--mono); font-size:11px; color:var(--sage); text-transform:uppercase; letter-spacing:0.07em; margin-top:6px;}
+.project-link{font-family:var(--mono); font-size:12px; color:var(--text-dim); white-space:nowrap; border:1px solid var(--line-strong); padding:8px 14px; border-radius:5px; transition:all .15s;}
+.project-link:hover{color:var(--copper); border-color:var(--copper);}
+.project-body{padding:22px 28px 26px; background:var(--bg-alt);}
+.project-body ul{list-style:none; display:flex; flex-direction:column; gap:9px; margin-bottom:16px;}
+.project-body li{font-size:14px; padding-left:20px; position:relative; color:#C7CCC4;}
+.project-body li::before{content:'▸'; position:absolute; left:0; color:var(--copper); font-family:var(--mono); font-size:12px;}
+.tech-tags{display:flex; flex-wrap:wrap; gap:7px;}
+.tag{font-family:var(--mono); font-size:10.5px; padding:4px 10px; background:var(--panel-2); border:1px solid var(--line); border-radius:100px; color:var(--text-dim);}
+
+/* ---------------- SKILLS ---------------- */
+.skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:8px; overflow:hidden;}
+.skill-cell{background:var(--panel); padding:22px 22px;}
+.skill-cat{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--copper); margin-bottom:9px;}
+.skill-list{font-size:13.5px; color:#C7CCC4; line-height:1.7;}
+@media (max-width:760px){ .skills-grid{grid-template-columns:1fr 1fr;} }
+@media (max-width:520px){ .skills-grid{grid-template-columns:1fr;} }
+
+/* ---------------- TIMELINE ---------------- */
+.tl-item{display:grid; grid-template-columns:130px 1fr; gap:22px; padding:24px 0; border-bottom:1px solid var(--line);}
+.tl-item:last-child{border-bottom:none;}
+.tl-date{font-family:var(--mono); font-size:12px; color:var(--sage); padding-top:3px;}
+.tl-role{font-family:var(--display); font-size:18px; font-weight:700; margin-bottom:3px;}
+.tl-org{font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-bottom:9px;}
+.tl-desc{font-size:14px; color:#B9C0BA; max-width:600px;}
+@media (max-width:600px){ .tl-item{grid-template-columns:1fr; gap:6px;} }
+
+.pill-row{display:flex; flex-wrap:wrap; gap:9px;}
+.pill{font-family:var(--mono); font-size:12px; padding:8px 15px; border:1px solid var(--line-strong); border-radius:100px; color:var(--text-dim);}
+
+/* ---------------- CONTACT ---------------- */
+.contact-block{background:var(--panel); border:1px solid var(--line-strong); border-radius:10px; padding:56px 44px; text-align:center;}
+.contact-block h2{font-family:var(--display); font-size:clamp(26px,3.6vw,38px); font-weight:700; margin-bottom:14px;}
+.contact-block h2 .accent{color:var(--copper);}
+.contact-block p{color:var(--text-dim); max-width:440px; margin:0 auto 30px;}
+.contact-links{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+.contact-links a{font-family:var(--mono); font-size:12.5px; border:1px solid var(--line-strong); padding:12px 20px; border-radius:5px; transition:all .2s;}
+.contact-links a.primary{background:var(--copper); color:#11161A; border-color:var(--copper); font-weight:600;}
+.contact-links a:hover{border-color:var(--copper); color:var(--copper);}
+.contact-links a.primary:hover{color:#11161A; opacity:0.9;}
+
+footer.page-footer{padding:30px 0 60px; text-align:center; font-family:var(--mono); font-size:11.5px; color:var(--text-dimmer);}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sb-brand">
+    <div class="name">Micheal Nelson J</div>
+    <div class="role">Full-Stack Developer</div>
+    <div class="sb-status"><span class="sb-dot"></span> Open to opportunities</div>
+  </div>
+
+  <div class="sb-section-label">Navigate</div>
+  <ul class="sb-nav">
+    <li><a href="#hero" class="active"><span class="ic">#</span> about.md</a></li>
+    <li><a href="#work"><span class="ic">#</span> projects/</a></li>
+    <li><a href="#skills"><span class="ic">#</span> skills.json</a></li>
+    <li><a href="#path"><span class="ic">#</span> timeline.log</a></li>
+    <li><a href="#contact"><span class="ic">#</span> contact.sh</a></li>
+  </ul>
+
+  <div class="sb-footer">
+    <div class="sb-section-label" style="padding-left:0;">Reach</div>
+    <div class="sb-links">
+      <a href="mailto:michlight3237@gmail.com">✉ michlight3237@gmail.com</a>
+      <a href="tel:+919677554918">☎ +91 96775 54918</a>
+      <a href="https://github.com/Micheal-032" target="_blank" rel="noopener">⌥ github.com/Micheal-032</a>
+    </div>
+    <a class="sb-resume-btn" href="Micheal_Nelson_J_Resume.pdf" download>⬇ Download résumé</a>
+  </div>
+</aside>
+
+<main>
+
+  <section class="hero" id="hero">
+    <div class="term">
+      <div class="term-bar">
+        <span class="term-dot t1"></span><span class="term-dot t2"></span><span class="term-dot t3"></span>
+        <span class="term-title">micheal@portfolio — zsh</span>
+      </div>
+      <div class="term-body">
+        <div class="term-line"><span class="prompt">micheal@dev</span> ~ % whoami</div>
+        <div class="term-out" id="typeOut"></div>
+      </div>
+    </div>
+
+    <h1 class="title">Building software that <span class="accent">ships</span>, not just compiles.</h1>
+    <p class="hero-sub">Computer Technology student in Coimbatore, building full-stack and AI-integrated applications — from encrypted note apps to multi-stakeholder platforms with real-time logistics.</p>
+    <div class="hero-meta">
+      <span class="chip">📍 Coimbatore, Tamil Nadu</span>
+      <span class="chip">🎓 B.Sc. CGPA 7.6</span>
+      <span class="chip">🗣 Tamil (Native) · English (B1)</span>
+    </div>
+  </section>
+
+  <section class="wrap-section" id="work">
+    <div class="sec-head">
+      <span class="sec-file">projects/</span>
+      <h2 class="sec-title">Selected work</h2>
+      <div class="sec-rule"></div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <div class="project-name">Nomii</div>
+          <div class="project-tagline">Multi-stakeholder collaboration platform</div>
+        </div>
+        <a class="project-link" href="https://github.com/Micheal-032/Nomii" target="_blank" rel="noopener">repo ↗</a>
+      </div>
+      <div class="project-body">
+        <ul>
+          <li>Built four dedicated modules connecting suppliers, farmers, artisans, and delivery partners: inventory management, a producer advisory system, an artisan storefront, and delivery logistics.</li>
+          <li>Integrated an AI chatbot assistant to support demand insights across stakeholder roles.</li>
+          <li>Connected Mapbox, OpenWeather, and Twilio APIs for route mapping and real-time order/delivery tracking.</li>
+        </ul>
+        <div class="tech-tags">
+          <span class="tag">React</span><span class="tag">Flask</span><span class="tag">FastAPI</span>
+          <span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">OpenAI / HuggingFace</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <div class="project-name">Scribbl</div>
+          <div class="project-tagline">Privacy-first encrypted note-taking app</div>
+        </div>
+        <a class="project-link" href="https://github.com/Micheal-032/Scribbl" target="_blank" rel="noopener">repo ↗</a>
+      </div>
+      <div class="project-body">
+        <ul>
+          <li>Local-first app storing all data client-side with AES-256 encryption via the Web Crypto API and IndexedDB — notes never leave the device.</li>
+          <li>Built a secure, password-protected notes module.</li>
+          <li>Added a writing-analytics dashboard tracking streaks, note statistics, and version history.</li>
+        </ul>
+        <div class="tech-tags">
+          <span class="tag">JavaScript</span><span class="tag">Flask</span><span class="tag">Web Crypto API</span><span class="tag">IndexedDB</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <div class="project-name">Expense Tracker</div>
+          <div class="project-tagline">Personal finance management app</div>
+        </div>
+        <a class="project-link" href="https://github.com/Micheal-032/Smart_expense_tracker" target="_blank" rel="noopener">repo ↗</a>
+      </div>
+      <div class="project-body">
+        <ul>
+          <li>Session-based authentication with custom expense categories.</li>
+          <li>Dashboard visualizing spending trends through interactive Matplotlib charts.</li>
+          <li>Monthly budget tracking with real-time overspending alerts and filterable expense reports exportable as PDFs.</li>
+        </ul>
+        <div class="tech-tags">
+          <span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">Matplotlib</span><span class="tag">ReportLab</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap-section" id="skills">
+    <div class="sec-head">
+      <span class="sec-file">skills.json</span>
+      <h2 class="sec-title">Skills</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cell"><div class="skill-cat">Languages</div><div class="skill-list">Java (DSA)<br>Python<br>JavaScript<br>SQL</div></div>
+      <div class="skill-cell"><div class="skill-cat">Frontend</div><div class="skill-list">React.js<br>HTML5<br>CSS3</div></div>
+      <div class="skill-cell"><div class="skill-cat">Backend</div><div class="skill-list">Flask · FastAPI<br>REST APIs</div></div>
+      <div class="skill-cell"><div class="skill-cat">Database</div><div class="skill-list">PostgreSQL<br>MongoDB<br>SQLite</div></div>
+      <div class="skill-cell"><div class="skill-cat">Tools</div><div class="skill-list">Git / GitHub<br>OpenAI &amp; HuggingFace<br>AES-256 Encryption</div></div>
+      <div class="skill-cell"><div class="skill-cat">Visualization</div><div class="skill-list">Matplotlib<br>ReportLab</div></div>
+    </div>
+  </section>
+
+  <section class="wrap-section" id="path">
+    <div class="sec-head">
+      <span class="sec-file">timeline.log</span>
+      <h2 class="sec-title">Path so far</h2>
+      <div class="sec-rule"></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">May–Jun 2026</div>
+      <div>
+        <div class="tl-role">AI &amp; Python Intern</div>
+        <div class="tl-org">Pumo Technovation India Pvt. Ltd., Coimbatore</div>
+        <div class="tl-desc">One-month, hands-on internship in Python and applied AI as part of Pumo Technovation's real-time project training model, working under mentor guidance.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">In progress</div>
+      <div>
+        <div class="tl-role">B.Sc. Computer Technology</div>
+        <div class="tl-org">KG College of Arts and Science, Coimbatore, Tamil Nadu · CGPA 7.6</div>
+        <div class="tl-desc">Higher Secondary (12th): 76% · SSLC (10th): 85%</div>
+      </div>
+    </div>
+
+    <div style="margin-top:36px;">
+      <div class="skill-cat" style="margin-bottom:14px;">Certifications</div>
+      <div class="pill-row">
+        <span class="pill">JavaScript</span>
+        <span class="pill">Bootstrap</span>
+        <span class="pill">Python</span>
+        <span class="pill">DevOps</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap-section" id="contact" style="border-bottom:none;">
+    <div class="contact-block">
+      <h2>Let's build something <span class="accent">reliable.</span></h2>
+      <p>Open to Full-Stack Developer roles and internships. Reach out — I usually reply within a day.</p>
+      <div class="contact-links">
+        <a class="primary" href="mailto:michlight3237@gmail.com">Email me</a>
+        <a href="tel:+919677554918">Call</a>
+        <a href="https://github.com/Micheal-032" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="Micheal_Nelson_J_Resume.pdf" download>Download résumé ⬇</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="page-footer">Micheal Nelson J — Coimbatore, Tamil Nadu, India</footer>
+</main>
+
+<script>
+  const out = document.getElementById('typeOut');
+  const text = "Micheal Nelson J\nFull-Stack Developer · Coimbatore, IN\nBuilding: React · Flask/FastAPI · PostgreSQL · AI APIs";
+  let i = 0;
+  function type(){
+    if(i <= text.length){
+      out.textContent = text.slice(0, i);
+      i++;
+      setTimeout(type, 18);
+    } else {
+      out.innerHTML = out.textContent + '<span class="cursor"></span>';
+    }
+  }
+  type();
+
+  const sections = document.querySelectorAll('main section');
+  const navLinks = document.querySelectorAll('.sb-nav a');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(l=>l.classList.remove('active'));
+        const link = document.querySelector('.sb-nav a[href="#'+entry.target.id+'"]');
+        if(link) link.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-40% 0px -50% 0px'});
+  sections.forEach(s=>obs.observe(s));
+</script>
+
+</body>
+</html>
